@@ -1,23 +1,81 @@
-# Slip 15
+# Slip 15 – Find employee salary above 25000 + Angular filter/map students scoring 85%
 
-**Q1:** Find Employee Salary > 25000
+> **Important:** This slip is self-contained. Both questions have their own complete code below. Repeated questions are written again here; do not open another slip to find code.
 
-**Q2:** Filter and Map Students Scoring 85%
+## Question 1
 
-## How to run
-- Q1: Run: node Q1_Find_Employee_Salary.js.
-- Q2: Run: node Q2_Filter_Map_Students_85_Percent.js.
+**Q1. Find an employee with salary greater than 25000 using Array.find().**
 
-### Q1 — Find employee with salary > 25000
-```js
-const employees=[{id:1,name:'Amit',salary:20000},{id:2,name:'Ravi',salary:30000},{id:3,name:'Neha',salary:40000}];
-console.log(employees.find(e=>e.salary>25000));
+Save as `q1-find-employee.js`.
+
+```javascript
+const employees = [
+  { id: 1, name: 'Asha', salary: 20000 },
+  { id: 2, name: 'Ravi', salary: 30000 },
+  { id: 3, name: 'Neha', salary: 22000 }
+];
+
+const employee = employees.find(e => e.salary > 25000);
+console.log(employee);
 ```
-### Q2 — Filter/map students scoring 85%
-```js
-const students=[{name:'Amit',marks:80},{name:'Ravi',marks:85},{name:'Neha',marks:90}];
-console.log(students.filter(s=>s.marks===85).map(s=>s.name));
+
+**Run:** `node q1-find-employee.js`. Output displays Ravi.
+
+## Question 2
+
+**Q2. Print names of students who got 85% using filter() and map().**
+
+Create project: `ng new marks-demo --standalone --routing=false --style=css`, then `cd marks-demo`.
+
+Replace `src/app/app.component.ts`:
+
+```typescript
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <h2>Students with 85%</h2>
+    <p *ngFor="let name of selected">{{name}}</p>
+  `
+})
+export class AppComponent {
+  students = [
+    { name: 'Asha', marks: 85 },
+    { name: 'Ravi', marks: 70 },
+    { name: 'Neha', marks: 85 }
+  ];
+  selected = this.students.filter(s => s.marks === 85).map(s => s.name);
+}
 ```
 
+**Run:** `ng serve`; open `http://localhost:4200`. Output: Asha and Neha.
 
-> Sample values are for practice. Use the exact values given by your teacher if different.
+## Quick run guide
+
+Q1: `node q1-find-employee.js`. Q2: `ng new marks-demo --standalone --routing=false --style=css`, `cd marks-demo`; replace app.component.ts; `ng serve`; open localhost:4200.
+
+## Common viva questions
+
+1. **What is AngularJS?** A JavaScript framework for building dynamic web pages.
+2. **What is Angular?** A TypeScript-based framework for building web applications.
+3. **What is Node.js?** A runtime that runs JavaScript outside the browser.
+4. **What is Express.js?** A web framework built on Node.js.
+5. **What is middleware?** A function that runs between a request and a response.
+6. **What is an API?** A way for applications to communicate.
+7. **What is GET?** It reads or retrieves data.
+8. **What is POST?** It creates or sends new data.
+9. **What is PUT?** It updates existing data.
+10. **What is npm?** Node Package Manager; it installs JavaScript packages.
+
+## Notes
+
+- Install Node.js LTS and VS Code before starting.
+- Angular CLI: `npm install -g @angular/cli`.
+- Express projects: run `npm init -y` and `npm install express` inside the project folder.
+- Keep the terminal open while a server is running. Press `Ctrl + C` to stop it.
+- AngularJS examples use the AngularJS CDN and need internet to load the library. Angular HttpClient examples need internet to fetch the sample API.
+- Express POST/PUT requests can be tested with the Thunder Client VS Code extension or Postman.
