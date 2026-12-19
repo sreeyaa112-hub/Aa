@@ -2,6 +2,13 @@
 
 > Complete question text, Python answers, run notes and viva answers transcribed from the uploaded practical PDF. Code is kept with its original slip so repeated topics do not require opening another folder.
 
+## Executable Python files
+
+- [Q1.py](./Q1.py) — run with `python Q1.py`
+- [Q2.py](./Q2.py) — run with `python Q2.py`
+
+The original question and viva notes are kept below. Some programs use a named CSV file or require internet/TensorFlow; see the code comments and original run notes.
+
 ```text
 Slip No. 29
                                  Duration: 3 Hours | Max. Marks: 35 | Q.1 [15] | Q.2 [15] | Viva [5]
