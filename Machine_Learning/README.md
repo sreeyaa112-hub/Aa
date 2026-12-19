@@ -1,8 +1,14 @@
 # Machine Learning Practical Slips 1–29
 
-Source: uploaded **ML_Practical_Slip_Solutions.pdf** (CS-605-MJP, M.Sc.-II Computer Science, Semester III, 2024–25).
+**Course:** CS-605-MJP — Machine Learning
 
-Each slip folder contains its own complete Q1, Q2, Python answers, run notes and viva questions. The original question/code text is retained from the supplied PDF.
+All 29 slips have separate folders. Each folder now contains:
+- `Q1.py` — standalone Python program for Question 1.
+- `Q2.py` — standalone Python program for Question 2.
+- `README.md` — original question text, viva answers and run notes.
+
+## Open a slip
+Choose a slip folder below, then open `Q1.py` or `Q2.py`.
 
 - [Slip 01](./Slip_01/README.md)
 - [Slip 02](./Slip_02/README.md)
@@ -34,6 +40,30 @@ Each slip folder contains its own complete Q1, Q2, Python answers, run notes and
 - [Slip 28](./Slip_28/README.md)
 - [Slip 29](./Slip_29/README.md)
 
-## Running the programs
+## Run in VS Code
 
-Install Python 3 and VS Code. Open the required slip folder, save the relevant answer as a `.py` file, install the libraries listed in the PDF (commonly `pip install numpy pandas matplotlib scikit-learn scipy mlxtend tensorflow pillow`), then run `python filename.py` in the VS Code terminal. Some slips require the CSV files named in their instructions; a few download datasets and need internet.
+1. Install Python and open the required slip folder in VS Code.
+2. Open the terminal: **Terminal → New Terminal**.
+3. Install the common libraries once:
+
+   ```bash
+   pip install -r ../requirements.txt
+   ```
+
+   If you are running a TensorFlow / CNN / RNN slip, also install:
+
+   ```bash
+   pip install -r ../requirements-deep-learning.txt
+   ```
+
+4. Run the required file:
+
+   ```bash
+   python Q1.py
+   ```
+
+   Or run `python Q2.py` for Question 2.
+
+**Important:** Some original practical questions use named CSV files or download datasets from the internet. Those programs need the dataset mentioned in their comments/run notes; the separate `.py` files do not automatically include private or missing CSV datasets. TensorFlow programs require TensorFlow and may take longer to install/train.
+
+The four weather-dataset programs (Slips 7, 8, 19 and 20) had line-break damage in the PDF text extraction; those broken strings have been repaired in the executable files.
